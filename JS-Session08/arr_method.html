@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      for (let i = 0; i < numbers.length; i++) {
+        console.log(numbers[i]);
+      }
+      // forEach()
+      // forEach khác với for ở cho: k cần bt trc số lần lặp
+      // Không thể sdung dc từ khóa như continue;beak;return..
+      numbers.forEach((value, index, array) => {
+        console.log(value, index, array);
+      });
+
+      //   Bài toán: Lọc ra các phần tử chẵn trả về 1 mảng mới có ptu chẵn đó
+      let newNumber = [];
+      for (let i = 0; i < numbers.length; i++) {
+        if (numbers[i] % 2 === 0) {
+          newNumber.push(numbers[i]);
+        }
+      }
+      console.log(newNumber);
+
+      //   filter(): Sử dụng để duyệt qua các phần tử của mảng
+      // trả về 1 mảng mới có các phần tử thỏa mãn đk
+      const resultFilter = numbers.filter((element) => element % 2 === 0);
+      console.log(resultFilter);
+      
+    //   Bài toán : tìm kiếm trong mảng xem có phần tử nào  = 5? nếu có sẽ trả về phần tử đầu tiên tìm thấy , nếu k sẽ trả về null
+    for (let i = 0; i < numbers.length; i++) {
+        if(numbers[i]===5) {
+            console.log(numbers[i]);
+            break;
+        }
+      }
+
+    // find() :Duyệt qua các ptu và trả về ptu đầu tiên đc tìm thấy, k có thì trả về underfined
+    numbers.find((element) => element === 5)
+
+    // Bài toàn L Tiến hành tạo 1 mảng mới từ number, có gtri dc fomat vị trí 1 vị trí 2,..
+    let formatNumbers = [];
+    for(let i=0;i<numbers.length;i++) {
+        formatNumbers.push(`Vị trí ${numbers[i]}`);
+    }
+    console.log(formatNumbers);
+
+    // nap(): Sdung để duyêt qua cac ptu cua mang
+    // Trả về 1 mảng mới có số lg ptu = số lg ptu của mảng
+    // cũ nhưng đã dc định dạng , tinh chỉnh)
+    const mapNumbers= numbers.map((element) => `Vị trí ${element}` );
+    console.log(mapNumbers);
+
+    const scores = [8,6,9,10,5];
+    // Bài toán :Ktra đk điểm sv >= 5; TMDK=> true ; ngc lai => false
+
+    const checkResult = () => {
+        let flag = true;
+        for(let i=0;i<scores.length;i++) {
+            if (scores[i] < 5) {
+                flag = false
+            }
+        }
+
+        return flag;
+    }
+    console.log(checkResult());
+    
+    // every() :Duyệt qua các ptu của mảngl trả về true nếu all ĐK đều TM , flase => 1 đk saii
+    const result = scores.every((score) => score >=5) ;
+    console.log(result);
+    
+    // Bài toán tính tổng các ptu trong mảng
+    let total = 0;
+    for(let i=0;i<numbers.length;i++) {
+        total += numbers[i];
+    }
+    console.log(total);
+    //  reduce() : Duyệt qua các ptu của mảng , trả về 1 giá trị duy nhất
+    const resultTotal = numbers.reduce((previousValue, currentValue) => {
+        return previousValue+currentValue;
+    },10);
+
+    console.log(resultTotal);
+    
+    </script>
+  </body>
+</html>
